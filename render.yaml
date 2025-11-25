@@ -1,0 +1,33 @@
+# Render Blueprint for automatic deployment
+# Place this file in your repository root
+
+services:
+  # Backend Service
+  - type: web
+    name: rotor-ai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false  # Must be set manually in Render dashboard
+      - key: PYTHON_VERSION
+        value: "3.10"
+    healthCheckPath: /
+    
+  # Frontend Service  
+  - type: web
+    name: rotor-ai-frontend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend/streamlit_app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: BACKEND_BASE_URL
+        fromService:
+          type: web
+          name: rotor-ai-backend
+          property: host
+      - key: PYTHON_VERSION
+        value: "3.10"

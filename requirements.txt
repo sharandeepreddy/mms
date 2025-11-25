@@ -1,0 +1,41 @@
+# Backend (FastAPI)
+fastapi
+uvicorn[standard]
+
+# Frontend (Streamlit)
+streamlit
+
+# Visualization
+matplotlib
+altair
+
+# Core ML / DL dependencies
+tensorflow
+numpy
+pandas
+scikit-learn
+sktime
+numba
+
+# Saving models
+joblib
+
+# For Streamlit → FastAPI communication
+requests
+
+# Optional: for Pydantic validation (FastAPI uses this)
+pydantic
+
+# Optional but recommended
+python-multipart
+
+# RAG and LLM Integration
+groq
+langchain
+langchain-groq
+chromadb
+sentence-transformers
+pypdf
+langchain-community
+langchain-huggingface
+langchain-chroma
